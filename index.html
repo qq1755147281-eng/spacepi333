@@ -1,0 +1,687 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>底部四按钮布局</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af', // 深蓝色
+                        secondary: '#3b82f6', // 中蓝色
+                        accent: '#60a5fa', // 浅蓝色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .square-button {
+                @apply relative w-full aspect-square flex flex-col items-center justify-center text-white font-medium rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg;
+                max-width: 70px;
+                max-height: 70px;
+            }
+            .square-button.active {
+                @apply ring-4 ring-yellow-400 ring-opacity-75 shadow-[0_0_15px_rgba(250,204,21,0.7)];
+            }
+            .button-icon {
+                @apply text-lg mb-1;
+            }
+            .button-text {
+                @apply text-xs;
+            }
+            .breathing-light {
+                animation: breathing 2.5s ease-in-out infinite;
+                position: relative;
+                overflow: hidden;
+            }
+            .breathing-light::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(250, 204, 21, 0.2) 0%, transparent 70%);
+                animation: pulse 2.5s ease-in-out infinite;
+                z-index: -1;
+            }
+            @keyframes breathing {
+                0%, 100% {
+                    box-shadow: 0 0 8px rgba(250, 204, 21, 0.5), 0 0 16px rgba(250, 204, 21, 0.3);
+                }
+                50% {
+                    box-shadow: 0 0 12px rgba(250, 204, 21, 0.7), 0 0 24px rgba(250, 204, 21, 0.5);
+                }
+            }
+            @keyframes pulse {
+                0%, 100% {
+                    transform: scale(0.9);
+                    opacity: 0.3;
+                }
+                50% {
+                    transform: scale(1);
+                    opacity: 0.5;
+                }
+            }
+            .breathing-light-blue {
+                animation: breathing-blue 2.5s ease-in-out infinite;
+                position: relative;
+                overflow: hidden;
+            }
+            .breathing-light-blue::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, transparent 70%);
+                animation: pulse-blue 2.5s ease-in-out infinite;
+                z-index: -1;
+            }
+            @keyframes breathing-blue {
+                0%, 100% {
+                    box-shadow: 0 0 8px rgba(59, 130, 246, 0.5), 0 0 16px rgba(59, 130, 246, 0.3);
+                }
+                50% {
+                    box-shadow: 0 0 12px rgba(59, 130, 246, 0.7), 0 0 24px rgba(59, 130, 246, 0.5);
+                }
+            }
+            @keyframes pulse-blue {
+                0%, 100% {
+                    transform: scale(0.9);
+                    opacity: 0.3;
+                }
+                50% {
+                    transform: scale(1);
+                    opacity: 0.6;
+                }
+            }
+            .breathing-light-green {
+                animation: breathing-green 2.5s ease-in-out infinite;
+                position: relative;
+                overflow: hidden;
+            }
+            .breathing-light-green::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(34, 197, 94, 0.3) 0%, transparent 70%);
+                animation: pulse-green 2.5s ease-in-out infinite;
+                z-index: -1;
+            }
+            @keyframes breathing-green {
+                0%, 100% {
+                    box-shadow: 0 0 8px rgba(34, 197, 94, 0.5), 0 0 16px rgba(34, 197, 94, 0.3);
+                }
+                50% {
+                    box-shadow: 0 0 12px rgba(34, 197, 94, 0.7), 0 0 24px rgba(34, 197, 94, 0.5);
+                }
+            }
+            @keyframes pulse-green {
+                0%, 100% {
+                    transform: scale(0.9);
+                    opacity: 0.3;
+                }
+                50% {
+                    transform: scale(1);
+                    opacity: 0.6;
+                }
+            }
+        }
+    </style>
+</head>
+<body class="bg-blue-500 min-h-screen flex flex-col">
+    <!-- 主要内容区域 -->
+    <main class="flex-grow flex items-center justify-center p-4 pb-8">
+        <div id="content-container" class="text-center text-white max-w-md mx-auto">
+            <!-- 默认显示项目介绍内容 -->
+            <div id="project-intro-content" class="block">
+                <h1 class="text-3xl md:text-4xl font-bold mb-6">SPACE  PI 派空间生态</h1>
+                
+                <!-- 透明方框 - 缩小版 -->
+                <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-4 mb-6 border border-white border-opacity-30 max-w-xs mx-auto">
+                    <p class="mb-3 text-base" style="font-size: 14px;">生态定位中华区生态为超级聚合资讯生态</p>
+                    <p class="mb-3 text-base" style="font-size: 14px;">统计中华区所有派社区、主播，节点，生态排行榜，俱乐部活动，项目方最新消息。</p>
+                    <p class="text-base" style="font-size: 14px;">提供派币存储、分红、8质押等全方位服务</p>
+                </div>
+                
+                <!-- 呼吸灯按钮 -->
+                <div class="flex flex-col gap-3">
+                    <button id="btn-features" class="bg-transparent border-2 border-yellow-400 text-white px-5 py-2 rounded-lg font-medium text-sm relative overflow-hidden breathing-light">
+                        <span class="relative z-10 flex items-center justify-center">
+                            <i class="fa fa-star mr-2 text-sm"></i>
+                            生态目标设定
+                        </span>
+                    </button>
+                    <button id="btn-learn-more" class="bg-transparent border-2 border-yellow-400 text-white px-5 py-2 rounded-lg font-medium text-sm relative overflow-hidden breathing-light">
+                        <span class="relative z-10 flex items-center justify-center">
+                            <i class="fa fa-info-circle mr-2 text-sm"></i>
+                            股东门槛628派
+                        </span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 官方网址内容 -->
+            <div id="official-website-content" class="hidden">
+                <h1 class="text-3xl md:text-4xl font-bold mb-4">官方内容</h1>
+                
+                <!-- 缩小版透明方框 -->
+                <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-3 mb-3 border border-white border-opacity-30 max-w-xs mx-auto">
+                    <p class="text-sm mb-1">请按照下面联系方式，加入我们</p>
+                </div>
+                
+                <!-- 高级联系方式卡片 -->
+                <div class="space-y-3 max-w-xs mx-auto mt-2">
+                    <!-- 推特 -->
+                    <div class="group relative overflow-hidden">
+                        <div class="bg-gradient-to-r from-blue-600/30 to-blue-400/30 backdrop-blur-md rounded-lg p-3 border border-white/20 hover:border-white/40 transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-8 h-8 bg-blue-500/40 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fa fa-twitter text-sm"></i>
+                                    </div>
+                                    <div class="text-left flex-1 min-w-0">
+                                        <p class="text-xs opacity-90">官方推特</p>
+                                        <p class="text-sm font-medium truncate">系统问题未显示</p>
+                                    </div>
+                                </div>
+                                <button onclick="copyToClipboard('系统问题未显示', this)" class="bg-white/20 hover:bg-white/30 text-white px-2 py-1 rounded text-xs transition-all duration-300 opacity-80 hover:opacity-100 flex-shrink-0">
+                                    复制
+                                </button>
+                            </div>
+                            <!-- 发光效果 -->
+                            <div class="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-purple-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 邮箱 -->
+                    <div class="group relative overflow-hidden">
+                        <div class="bg-gradient-to-r from-blue-600/30 to-blue-400/30 backdrop-blur-md rounded-lg p-3 border border-white/20 hover:border-white/40 transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-8 h-8 bg-blue-500/40 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fa fa-envelope text-sm"></i>
+                                    </div>
+                                    <div class="text-left flex-1 min-w-0">
+                                        <p class="text-xs opacity-90">官方邮箱</p>
+                                        <p class="text-sm font-medium truncate">系统问题未显示</p>
+                                    </div>
+                                </div>
+                                <button onclick="copyToClipboard('系统问题未显示', this)" class="bg-white/20 hover:bg-white/30 text-white px-2 py-1 rounded text-xs transition-all duration-300 opacity-80 hover:opacity-100 flex-shrink-0">
+                                    复制
+                                </button>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-purple-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 电报群 -->
+                    <div class="group relative overflow-hidden">
+                        <div class="bg-gradient-to-r from-blue-600/30 to-blue-400/30 backdrop-blur-md rounded-lg p-3 border border-white/20 hover:border-white/40 transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-8 h-8 bg-blue-500/40 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fa fa-telegram text-sm"></i>
+                                    </div>
+                                    <div class="text-left flex-1 min-w-0">
+                                        <p class="text-xs opacity-90">官方电报群</p>
+                                        <p class="text-sm font-medium truncate">系统问题未显示</p>
+                                    </div>
+                                </div>
+                                <button onclick="copyToClipboard('系统问题未显示', this)" class="bg-white/20 hover:bg-white/30 text-white px-2 py-1 rounded text-xs transition-all duration-300 opacity-80 hover:opacity-100 flex-shrink-0">
+                                    复制
+                                </button>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-purple-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 群聊 -->
+                    <div class="group relative overflow-hidden">
+                        <div class="bg-gradient-to-r from-blue-600/30 to-blue-400/30 backdrop-blur-md rounded-lg p-3 border border-white/20 hover:border-white/40 transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-8 h-8 bg-blue-500/40 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fa fa-comments text-sm"></i>
+                                    </div>
+                                    <div class="text-left flex-1 min-w-0">
+                                        <p class="text-xs opacity-90">官方群聊</p>
+                                        <p class="text-sm font-medium truncate">系统问题未显示</p>
+                                    </div>
+                                </div>
+                                <button onclick="copyToClipboard('系统问题未显示', this)" class="bg-white/20 hover:bg-white/30 text-white px-2 py-1 rounded text-xs transition-all duration-300 opacity-80 hover:opacity-100 flex-shrink-0">
+                                    复制
+                                </button>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-purple-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 生态预览内容 -->
+            <div id="ecosystem-preview-content" class="hidden">
+                <h1 class="text-3xl md:text-4xl font-bold mb-6" style="font-size: 32px;">生态预览</h1>
+                
+                <!-- 透明方框 -->
+                <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-4 mb-6 border border-white border-opacity-30 max-w-xs mx-auto">
+                    <p class="mb-3 text-base" style="font-size: 16px; font-weight: normal;">派币生态预览，点击按钮进入模拟</p>
+                    <p class="mb-3 text-base" style="font-size: 14px;">
+</p>
+                    <p class="text-base" style="font-size: 14px;">
+</p>
+                </div>
+                
+                <!-- 进入生态按钮 -->
+                <div class="flex justify-center mt-4">
+                    <button id="enter-ecosystem" class="relative bg-gradient-to-r from-blue-500 to-blue-400 hover:from-blue-600 hover:to-blue-500 text-white px-8 py-3 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 flex items-center breathing-light">
+                        <i class="fa fa-rocket mr-3"></i>
+                        进入生态
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 联系方式内容 -->
+            <div id="contact-info-content" class="hidden">
+                <h1 class="text-2xl md:text-3xl font-bold mb-4 text-center text-white">联系方式</h1>
+                
+                <!-- 高级透明方框 -->
+                <div class="bg-gradient-to-r from-blue-500/30 to-blue-400/30 backdrop-blur-md rounded-xl p-3 mb-4 border border-white/30 max-w-md mx-auto shadow-lg">
+                    <p class="text-center text-sm opacity-90">欢迎咨询最新派生态参与，欢迎随时联系我们</p>
+                </div>
+                
+                <!-- 高级联系人信息 -->
+                <div class="space-y-3 max-w-md mx-auto">
+                    <!-- 联系人1 -->
+                    <div class="group relative overflow-hidden">
+                        <div class="bg-gradient-to-r from-blue-600/30 to-blue-400/30 backdrop-blur-md rounded-lg p-3 border border-white/20 hover:border-white/40 transition-all duration-300 transform hover:scale-[1.01] hover:shadow-lg">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-blue-500/40 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <i class="fa fa-user text-xs"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center">
+                                        <h3 class="font-semibold text-sm">魏国炳</h3>
+                                    </div>
+                                    <div class="mt-1">
+                                        <div class="flex items-center text-xs">
+                                            <i class="fa fa-phone mr-2 opacity-70 text-xs"></i>
+                                            <span class="opacity-90">155-3645-5536</span>
+                                            <a href="tel:15536455536" class="ml-2 bg-white/20 hover:bg-white/30 text-white px-2 py-0.5 rounded text-[10px] transition-all duration-300">
+                                                <i class="fa fa-phone"></i> 拨打
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-r from-blue-400/10 to-purple-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 联系人2 -->
+                    <div class="group relative overflow-hidden">
+                        <div class="bg-gradient-to-r from-blue-600/30 to-blue-400/30 backdrop-blur-md rounded-lg p-3 border border-white/20 hover:border-white/40 transition-all duration-300 transform hover:scale-[1.01] hover:shadow-lg">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-blue-500/40 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <i class="fa fa-user text-xs"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center">
+                                        <h3 class="font-semibold text-sm">毕尚阳</h3>
+                                    </div>
+                                    <div class="mt-1">
+                                        <div class="flex items-center text-xs">
+                                            <i class="fa fa-phone mr-2 opacity-70 text-xs"></i>
+                                            <span class="opacity-90">155-1363-6709</span>
+                                            <a href="tel:15513636709" class="ml-2 bg-white/20 hover:bg-white/30 text-white px-2 py-0.5 rounded text-[10px] transition-all duration-300">
+                                                <i class="fa fa-phone"></i> 拨打
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-r from-blue-400/10 to-purple-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 地址信息 -->
+                    <div class="group relative overflow-hidden">
+                        <div class="bg-gradient-to-r from-blue-600/30 to-blue-400/30 backdrop-blur-md rounded-lg p-3 border border-white/20 hover:border-white/40 transition-all duration-300 transform hover:scale-[1.01] hover:shadow-lg">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-blue-500/40 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <i class="fa fa-map-marker text-xs"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="font-semibold text-sm mb-1">办公地址</h3>
+                                    <p class="text-xs opacity-90 leading-relaxed">山西省太原市尖草坪区营村优山美郡17号楼负一层0102</p>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-r from-blue-400/10 to-purple-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 备注信息 -->
+                    <div class="group relative overflow-hidden">
+                        <div class="bg-gradient-to-r from-blue-600/30 to-blue-400/30 backdrop-blur-md rounded-lg p-3 border border-white/20 hover:border-white/40 transition-all duration-300 transform hover:scale-[1.01] hover:shadow-lg">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-blue-500/40 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <i class="fa fa-info-circle text-xs"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="font-semibold text-sm mb-1">备注</h3>
+                                    <p class="text-xs opacity-90 leading-relaxed">工作时间：周一至周五 9:00-18:00，节假日休息。紧急事务请直接拨打电话联系。</p>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-r from-blue-400/10 to-purple-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 底部按钮区域 - 固定显示 -->
+    <footer class="bg-blue-700 p-3 md:p-4 mt-auto sticky bottom-0 z-40 border-t border-blue-800 shadow-lg">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-4 gap-3 md:gap-4 justify-items-center">
+                <!-- 项目介绍按钮 -->
+                <button id="project-intro" class="square-button bg-blue-600 transition-all duration-300">
+                    <i class="fa fa-info-circle button-icon"></i>
+                    <span class="button-text">项目介绍</span>
+                </button>
+                
+                <!-- 官方网址按钮 -->
+                <button id="official-website" class="square-button bg-blue-600 transition-all duration-300">
+                    <i class="fa fa-globe button-icon"></i>
+                    <span class="button-text">官方内容</span>
+                </button>
+                
+                <!-- 生态预览按钮 -->
+                <button id="ecosystem-preview" class="square-button bg-blue-600 transition-all duration-300">
+                    <i class="fa fa-leaf button-icon"></i>
+                    <span class="button-text">生态预览</span>
+                </button>
+                
+                <!-- 联系方式按钮 -->
+                <button id="contact-info" class="square-button bg-blue-600 transition-all duration-300">
+                    <i class="fa fa-envelope button-icon"></i>
+                    <span class="button-text">联系方式</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script>
+        // 复制到剪贴板功能
+        function copyToClipboard(text, button) {
+            if (navigator.clipboard && window.isSecureContext) {
+                // 现代浏览器安全上下文
+                navigator.clipboard.writeText(text).then(() => {
+                    showCopySuccess(button);
+                }).catch(err => {
+                    console.error('复制失败:', err);
+                    fallbackCopyTextToClipboard(text, button);
+                });
+            } else {
+                // 降级方案
+                fallbackCopyTextToClipboard(text, button);
+            }
+        }
+
+        // 降级复制方案
+        function fallbackCopyTextToClipboard(text, button) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showCopySuccess(button);
+                } else {
+                    console.error('复制失败');
+                }
+            } catch (err) {
+                console.error('复制失败:', err);
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        // 显示复制成功提示
+        function showCopySuccess(button) {
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fa fa-check mr-1"></i> 已复制';
+            button.classList.add('bg-green-500', 'bg-opacity-50');
+            button.classList.remove('bg-white', 'bg-opacity-30', 'hover:bg-opacity-50');
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.classList.remove('bg-green-500', 'bg-opacity-50');
+                button.classList.add('bg-white', 'bg-opacity-30', 'hover:bg-opacity-50');
+            }, 2000);
+        }
+
+        // 内容切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const contentSections = {
+                'project-intro': document.getElementById('project-intro-content'),
+                'official-website': document.getElementById('official-website-content'),
+                'ecosystem-preview': document.getElementById('ecosystem-preview-content'),
+                'contact-info': document.getElementById('contact-info-content')
+            };
+            
+            const navButtons = ['project-intro', 'official-website', 'ecosystem-preview', 'contact-info'];
+            
+            // 显示指定内容区域
+            function showContent(contentId) {
+                // 隐藏所有内容区域
+                Object.values(contentSections).forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // 显示选中的内容区域
+                if (contentSections[contentId]) {
+                    contentSections[contentId].classList.remove('hidden');
+                }
+                
+                // 更新按钮状态
+                navButtons.forEach(btnId => {
+                    const button = document.getElementById(btnId);
+                    if (btnId === contentId) {
+                        button.classList.add('active');
+                    } else {
+                        button.classList.remove('active');
+                    }
+                });
+            }
+            
+            // 为底部导航按钮添加点击事件
+            navButtons.forEach(btnId => {
+                const button = document.getElementById(btnId);
+                if (button) {
+                    button.addEventListener('click', function() {
+                        showContent(btnId);
+                    });
+                }
+            });
+            
+            // 生态目标设定按钮点击事件
+            const btnFeatures = document.getElementById('btn-features');
+            if (btnFeatures) {
+                btnFeatures.addEventListener('click', function() {
+                    // 创建模态框容器
+                    const modalContainer = document.createElement('div');
+                    modalContainer.id = 'modal-container';
+                    modalContainer.className = 'fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50';
+                    
+                    // 创建模态框内容
+                    const modalContent = document.createElement('div');
+                    modalContent.className = 'bg-blue-600 rounded-xl p-6 w-[600px] h-[400px] mx-auto relative overflow-y-auto';
+                    modalContent.innerHTML = `
+                        <button id="close-modal" class="absolute top-4 right-4 bg-white text-blue-600 w-8 h-8 rounded-full flex items-center justify-center font-bold hover:bg-gray-100 transition-colors">
+                            ×
+                        </button>
+                        <h1 class="text-xl md:text-2xl font-bold mb-4 text-center text-white">生态目标设定</h1>
+                        <div class="space-y-3 text-left text-white text-sm">
+                            <h3 class="text-lg font-semibold mb-2">生态定位</h3>
+                            <p class="mb-3">为派友提供的专属福利</p>
+                            
+                            <p class="mb-4">旨在为所有派友提供优质的同城服务，让每个派友都能免费享受最新资讯。</p>
+                            
+                            <h3 class="text-lg font-semibold mb-2">计划亮点：</h3>
+                            <ul class="list-disc pl-6 space-y-1">
+                                <li>免费项目方最新咨询</li>
+                                <li>专属本地派定制服务</li>
+                                <li>社区随时更新活动分享与交流</li>
+                                <li>股东更新与优化股东招募计划</li>
+                                <li>成为生态建设者</li>
+                            </ul>
+                            
+                            <button id="back-to-project" class="mt-4 bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-4 py-2 rounded-lg font-medium transition-all text-sm">
+                                <i class="fa fa-arrow-left mr-1"></i> 返回项目介绍
+                            </button>
+                        </div>
+                    `;
+                    
+                    modalContainer.appendChild(modalContent);
+                    
+                    // 添加模态框到页面
+                    document.body.appendChild(modalContainer);
+                    
+                    // 添加关闭按钮事件
+                    const closeButton = document.getElementById('close-modal');
+                    const backButton = document.getElementById('back-to-project');
+                    
+                    function closeModal() {
+                        document.body.removeChild(modalContainer);
+                    }
+                    
+                    if (closeButton) {
+                        closeButton.addEventListener('click', closeModal);
+                    }
+                    
+                    if (backButton) {
+                        backButton.addEventListener('click', function() {
+                            closeModal();
+                            showContent('project-intro');
+                        });
+                    }
+                    
+                    // 点击模态框外部关闭
+                    modalContainer.addEventListener('click', function(e) {
+                        if (e.target === modalContainer) {
+                            closeModal();
+                        }
+                    });
+                });
+            }
+            
+            // 股东门槛628派按钮点击事件
+            const btnLearnMore = document.getElementById('btn-learn-more');
+            if (btnLearnMore) {
+                btnLearnMore.addEventListener('click', function() {
+                    // 创建模态框容器
+                    const modalContainer = document.createElement('div');
+                    modalContainer.id = 'modal-container';
+                    modalContainer.className = 'fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50';
+                    
+                    // 创建模态框内容
+                    const modalContent = document.createElement('div');
+                    modalContent.className = 'bg-blue-600 rounded-xl p-6 w-[600px] h-[400px] mx-auto relative overflow-y-auto';
+                    modalContent.innerHTML = `
+                        <button id="close-modal" class="absolute top-4 right-4 bg-white text-blue-600 w-8 h-8 rounded-full flex items-center justify-center font-bold hover:bg-gray-100 transition-colors">
+                            ×
+                        </button>
+                        <h1 class="text-xl md:text-2xl font-bold mb-4 text-center text-white">股东门槛628派</h1>
+                        <div class="space-y-3 text-left text-white text-sm">
+                            <p class="mb-4">股东招募计划为有实力的派友提供参与生态建设的机会，只需628个派币即可成为项目股东，享受分红和决策权。</p>
+                            
+                            <h3 class="text-lg font-semibold mb-2">股东权益更新：</h3>
+                            <ul class="list-disc pl-6 space-y-1">
+                                <li>实名DID生态商家流水</li>
+                                <li>OPA生态分红</li>
+                                <li>本地社区福利</li>
+                                <li>其他生态绑定分红</li>
+                                <li>628派~让所有先锋都可参与</li>
+                            </ul>
+                            
+                            <div class="bg-yellow-400 bg-opacity-20 p-3 rounded-lg mt-4 border border-yellow-400 border-opacity-30">
+                                <p class="text-base font-medium">入股门槛：628派币</p>
+                            </div>
+                            
+                            <button id="back-to-project-2" class="mt-4 bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-4 py-2 rounded-lg font-medium transition-all text-sm">
+                                <i class="fa fa-arrow-left mr-1"></i> 返回项目介绍
+                            </button>
+                        </div>
+                    `;
+                    
+                    modalContainer.appendChild(modalContent);
+                    
+                    // 添加模态框到页面
+                    document.body.appendChild(modalContainer);
+                    
+                    // 添加关闭按钮事件
+                    const closeButton = document.getElementById('close-modal');
+                    const backButton = document.getElementById('back-to-project-2');
+                    
+                    function closeModal() {
+                        document.body.removeChild(modalContainer);
+                    }
+                    
+                    if (closeButton) {
+                        closeButton.addEventListener('click', closeModal);
+                    }
+                    
+                    if (backButton) {
+                        backButton.addEventListener('click', function() {
+                            closeModal();
+                            showContent('project-intro');
+                        });
+                    }
+                    
+                    // 点击模态框外部关闭
+                    modalContainer.addEventListener('click', function(e) {
+                        if (e.target === modalContainer) {
+                            closeModal();
+                        }
+                    });
+                });
+            }
+            
+            // 进入生态按钮点击事件
+            const enterEcosystemBtn = document.getElementById('enter-ecosystem');
+            if (enterEcosystemBtn) {
+                enterEcosystemBtn.addEventListener('click', function() {
+                    // 跳转到指定链接
+                    window.location.href = 'https://worldland.pages.dev/';
+                });
+            }
+            
+            // 默认显示项目介绍
+            showContent('project-intro');
+        });
+    </script>
+
+</body></html>
